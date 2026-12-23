@@ -1,0 +1,347 @@
+---
+import { ArrowDown, ArrowRight, ArrowUpRight, Zap } from "lucide-react";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const moments = [
+  {
+    number: "01",
+    title: "THE RIDERS",
+    line: "One more turn. One more delivery.",
+    image: "/images/rider.webp",
+    alt: "Motorcyclist travelling through a city",
+    className: "moment-rider",
+  },
+  {
+    number: "02",
+    title: "THE MAKERS",
+    line: "Built by the hands that build.",
+    image: "/images/maker.webp",
+    alt: "Worker focused on a task in a workshop",
+    className: "moment-maker",
+  },
+  {
+    number: "03",
+    title: "THE NIGHT OWLS",
+    line: "For the hours after the hours.",
+    image: "/images/night.webp",
+    alt: "Student studying at a desk after dark",
+    className: "moment-owl",
+  },
+  {
+    number: "04",
+    title: "THE GO-GETTERS",
+    line: "Big plans don't clock out.",
+    image: "/images/team.webp",
+    alt: "Young team working together on a project",
+    className: "moment-getter",
+  },
+];
+---
+
+<BaseLayout>
+  <main id="main">
+    <section class="hero section-shell" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> INTRODUCING A NEW KIND OF ENERGY</p>
+          <h1 id="hero-title" class="hero-wordmark" aria-label="JOSH!">
+            JOSH<span>!</span>
+          </h1>
+          <p class="hero-devanagari" lang="ne">अब रोकिँदैन जोश!</p>
+          <p class="hero-description">
+            A new kind of energy chew.<br />
+            Inspired by mukhwaas. Made for people who keep moving.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-lime" href="#intro">
+              DISCOVER JOSH! <ArrowRight size={17} strokeWidth={2.5} />
+            </a>
+            <a class="text-link" href="#how-it-works">
+              HOW IT WORKS <ArrowDown size={15} />
+            </a>
+          </div>
+          <div class="hero-proof">
+            <span class="proof-icon"><Zap size={15} fill="currentColor" /></span>
+            <span>THE FAMILIAR, REIMAGINED FOR THE EVERYDAY.</span>
+          </div>
+        </div>
+
+        <div class="hero-stage" aria-label="JOSH! Energy Chew pouch">
+          <div class="stage-grid" aria-hidden="true"></div>
+          <div class="stage-orbit orbit-one" aria-hidden="true"></div>
+          <div class="stage-orbit orbit-two" aria-hidden="true"></div>
+          <div class="stage-spark spark-one" aria-hidden="true">✳</div>
+          <div class="stage-spark spark-two" aria-hidden="true">✳</div>
+          <div class="stage-caption caption-top"><span>THE ORIGINAL</span><span>NP / 01</span></div>
+          <img
+            class="hero-pack"
+            src="/images/josh-pack.webp"
+            alt="JOSH! Energy Chew resealable pouch, showing the Nepali tagline and 100 mg caffeine callout"
+            fetchpriority="high"
+            width="450"
+            height="745"
+          />
+          <div class="caffeine-stamp">
+            <span class="stamp-top">AS PRINTED ON PACK</span>
+            <strong>100<span>mg</span></strong>
+            <span class="stamp-bottom">CAFFEINE</span>
+          </div>
+          <p class="stage-caption caption-bottom">A CHEWABLE ENERGY FORMAT <span>↗</span></p>
+          <span class="stage-cross cross-left" aria-hidden="true">+</span>
+          <span class="stage-cross cross-right" aria-hidden="true">+</span>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#the-world" aria-label="Scroll to the next section">
+        <span>KEEP MOVING</span><ArrowDown size={14} />
+      </a>
+      <span class="hero-index">KATHMANDU / 27°42′ N</span>
+    </section>
+
+    <section class="marquee-band" aria-label="No can. No prep. Just chew.">
+      <div class="marquee-track" aria-hidden="true">
+        {Array.from({ length: 4 }).map(() => (
+          <span>NO CAN <i>✳</i> NO PREP <i>✳</i> JUST CHEW <i>✳</i> KEEP YOUR JOSH <i>✳</i></span>
+        ))}
+      </div>
+    </section>
+
+    <section class="world section-shell reveal" id="the-world" aria-labelledby="world-title">
+      <div class="section-topline">
+        <span class="eyebrow"><span class="eyebrow-line"></span> FOR THE ONES WHO SHOW UP</span>
+        <span class="section-number">01 — THE EVERYDAY</span>
+      </div>
+      <div class="world-heading">
+        <h2 id="world-title">THE WORLD<br />DOESN’T STOP.<br /><span>WHY SHOULD YOU?</span></h2>
+        <p>Early shift. Late ride. One last page.<br />The day is yours to keep moving through.</p>
+      </div>
+      <div class="moments-grid">
+        {moments.map((moment) => (
+          <a class={`moment-card ${moment.className}`} href="#people" aria-label={`${moment.title}: ${moment.line}`}>
+            <img src={moment.image} alt={moment.alt} loading="lazy" width="700" height="920" />
+            <span class="moment-shade"></span>
+            <span class="moment-meta"><span>{moment.number}</span><span>JOSH! / FIELD NOTES</span></span>
+            <span class="moment-copy">
+              <span class="moment-title">{moment.title}</span>
+              <span class="moment-line">{moment.line}</span>
+            </span>
+            <span class="moment-arrow" aria-hidden="true"><ArrowUpRight size={19} /></span>
+          </a>
+        ))}
+      </div>
+      <p class="respect-note">A LITTLE RESPECT FOR THE PEOPLE WHO KEEP THE DAY MOVING.</p>
+    </section>
+
+    <section class="intro section-shell reveal" id="intro" aria-labelledby="intro-title">
+      <div class="intro-side">
+        <span class="section-number">02 — THE NEW FORMAT</span>
+        <div class="chew-mark" aria-hidden="true"><span>J!</span><i></i><i></i><i></i></div>
+        <span class="vertical-label">A DIFFERENT KIND OF PICK-ME-UP</span>
+      </div>
+      <div class="intro-main">
+        <p class="eyebrow"><span class="eyebrow-line"></span> SMALL POUCH. BIG PERSONALITY.</p>
+        <h2 id="intro-title">NOT ANOTHER<br /><span>ENERGY DRINK.</span></h2>
+        <p class="intro-lede">
+          Meet the energy chew. A modern take on mukhwaas, in a handy pouch for people who like their energy on the move.
+        </p>
+        <a class="button button-outline" href="#how-it-works">
+          MEET THE CHEW <ArrowDown size={16} />
+        </a>
+        <div class="format-facts">
+          <div><span class="fact-index">01</span><strong>CHEWABLE</strong><span>A solid, chewable format</span></div>
+          <div><span class="fact-index">02</span><strong>POCKETABLE</strong><span>A resealable pouch</span></div>
+          <div><span class="fact-index">03</span><strong>NO PREP</strong><span>Ready-to-consume format</span></div>
+        </div>
+      </div>
+      <div class="intro-image-wrap">
+        <div class="intro-image-beam" aria-hidden="true"></div>
+        <img src="/images/josh-pack.webp" alt="The JOSH! pouch, in its black, cyan and electric lime packaging" loading="lazy" width="450" height="745" />
+        <span class="image-label">THE POUCH THAT<br />GOES WHERE YOU GO.</span>
+        <span class="image-coordinates">27° 42′ N / 85° 19′ E</span>
+      </div>
+    </section>
+
+    <section class="product-section section-shell reveal" id="how-it-works" aria-labelledby="product-title">
+      <div class="product-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> BUILT FOR THE BAG, NOT THE FRIDGE</p>
+          <h2 id="product-title">GOOD THINGS<br />COME <span>IN POUCHES.</span></h2>
+        </div>
+        <p>Open. Take a chew. Carry on.<br />That’s the whole idea.</p>
+      </div>
+      <div class="product-display">
+        <div class="product-spec spec-left">
+          <span class="spec-number">01</span>
+          <span class="spec-rule"></span>
+          <strong>A FAMILIAR<br />RITUAL, REMIXED.</strong>
+          <p>Mukhwaas-inspired. Made into a convenient chew.</p>
+        </div>
+        <div class="product-image-stage">
+          <span class="display-glow"></span>
+          <span class="display-ring ring-a"></span>
+          <span class="display-ring ring-b"></span>
+          <span class="display-lightning">ϟ</span>
+          <img src="/images/josh-pack.webp" alt="Full JOSH! Energy Chew resealable pouch" loading="lazy" width="450" height="745" />
+          <span class="product-floor"></span>
+          <span class="floating-seed seed-a" aria-hidden="true"></span>
+          <span class="floating-seed seed-b" aria-hidden="true"></span>
+          <span class="floating-seed seed-c" aria-hidden="true"></span>
+          <span class="product-callout">JOSH!<br /><span>ENERGY CHEW</span></span>
+        </div>
+        <div class="product-spec spec-right">
+          <span class="spec-number">02</span>
+          <span class="spec-rule"></span>
+          <strong>RESEAL.<br />TAKE IT WITH.</strong>
+          <p>Compact pouch. Resealable pack, as shown on the packaging.</p>
+        </div>
+      </div>
+      <div class="product-foot">
+        <span>01 / A NEW WAY TO CARRY YOUR JOSH.</span>
+        <span>PRODUCT DETAILS SHOWN AS PRINTED ON PACK</span>
+        <a href="#launch">SEE WHAT’S NEXT <ArrowRight size={14} /></a>
+      </div>
+    </section>
+
+    <section class="people section-shell reveal" id="people" aria-labelledby="people-title">
+      <div class="people-heading">
+        <p class="eyebrow"><span class="eyebrow-line"></span> WHOEVER YOU ARE, WHEREVER YOU’RE GOING</p>
+        <h2 id="people-title">MADE FOR<br /><span>THE MOVERS.</span></h2>
+        <p class="people-intro">Different days. Different roads. Same unstoppable josh.</p>
+      </div>
+      <div class="people-list">
+        <a href="#launch" class="people-row">
+          <span class="people-no">01</span><span class="people-title">THE RIDERS</span>
+          <span class="people-desc">For people always on the move.</span><ArrowUpRight size={22} />
+        </a>
+        <a href="#launch" class="people-row">
+          <span class="people-no">02</span><span class="people-title">THE MAKERS</span>
+          <span class="people-desc">For people who build and create.</span><ArrowUpRight size={22} />
+        </a>
+        <a href="#launch" class="people-row">
+          <span class="people-no">03</span><span class="people-title">THE NIGHT OWLS</span>
+          <span class="people-desc">For people working after dark.</span><ArrowUpRight size={22} />
+        </a>
+        <a href="#launch" class="people-row">
+          <span class="people-no">04</span><span class="people-title">THE GO-GETTERS</span>
+          <span class="people-desc">For people chasing bigger ambitions.</span><ArrowUpRight size={22} />
+        </a>
+      </div>
+      <div class="people-footer"><span>YOUR HOURS. YOUR WAY.</span><span>THE NEXT MOVE IS YOURS ↗</span></div>
+    </section>
+
+    <section class="difference section-shell reveal" id="difference" aria-labelledby="difference-title">
+      <div class="difference-heading">
+        <p class="eyebrow"><span class="eyebrow-line"></span> TWO DIFFERENT FORMATS</p>
+        <h2 id="difference-title">NOT BETTER.<br /><span>JUST DIFFERENT.</span></h2>
+        <p>It’s not a drink. It’s a chew. Here’s the format, side by side.</p>
+      </div>
+      <div class="compare-table" role="table" aria-label="Format comparison">
+        <div class="compare-row compare-header" role="row">
+          <span role="columnheader">THE FORMAT</span><span role="columnheader">CONVENTIONAL ENERGY DRINK</span><span class="josh-column" role="columnheader">JOSH! ENERGY CHEW</span>
+        </div>
+        <div class="compare-row" role="row">
+          <span role="rowheader">HOW IT COMES</span><span role="cell">Liquid</span><span class="josh-column" role="cell">Chewable</span>
+        </div>
+        <div class="compare-row" role="row">
+          <span role="rowheader">THE PACKAGE</span><span role="cell">Can</span><span class="josh-column" role="cell">Resealable pouch</span>
+        </div>
+        <div class="compare-row" role="row">
+          <span role="rowheader">GETTING READY</span><span role="cell">Open and drink</span><span class="josh-column" role="cell">Open and chew</span>
+        </div>
+      </div>
+      <p class="compare-disclaimer">A comparison of formats only. Product details should always be checked on the actual packaging.</p>
+    </section>
+
+    <section class="manifesto section-shell reveal" id="manifesto" aria-labelledby="manifesto-title">
+      <div class="manifesto-grid" aria-hidden="true"></div>
+      <div class="manifesto-topline"><span>03 — THE JOSH! SPIRIT</span><span>EST. FOR THE EVERYDAY</span></div>
+      <div class="manifesto-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THIS IS WHAT WE BELIEVE</p>
+        <h2 id="manifesto-title">JOSH! IS<br />NOT JUST <span>ENERGY.</span></h2>
+        <p class="manifesto-statement">IT’S THE SPIRIT<br />OF <span>KEEPING GOING.</span></p>
+        <p class="manifesto-copy">
+          For the early mornings. The long shifts. The impossible deadlines. The dreams that refuse to sleep.
+        </p>
+        <p class="manifesto-nepali" lang="ne">अब रोकिँदैन जोश!</p>
+      </div>
+      <span class="manifesto-bolt" aria-hidden="true">ϟ</span>
+      <div class="manifesto-bottomline"><span>STAY IN MOTION.</span><span>KATHMANDU · NEPAL</span></div>
+    </section>
+
+    <section class="launch section-shell reveal" id="launch" aria-labelledby="launch-title">
+      <div class="launch-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE FIRST DROP IS COMING</p>
+        <h2 id="launch-title">READY TO FIND<br />YOUR <span>JOSH?</span></h2>
+        <p>We’re getting ready to make some noise. Follow along and be here for the first drop.</p>
+        <a class="button button-lime" href="mailto:hello@yourdomain.com?subject=JOSH%21%20Launch%20updates">
+          GET ON THE LIST <ArrowUpRight size={17} />
+        </a>
+        <span class="launch-note">Online ordering is not available yet. Contact email is a placeholder.</span>
+      </div>
+      <div class="launch-product">
+        <span class="launch-aura"></span>
+        <span class="launch-cross">+</span>
+        <img src="/images/josh-pack.webp" alt="JOSH! Energy Chew pouch — coming soon" loading="lazy" width="450" height="745" />
+        <span class="launch-sticker">COMING<br />IN HOT <Zap size={18} fill="currentColor" /></span>
+        <span class="launch-bottom-label">JOSH! / ENERGY CHEW / NEPAL</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="footer-wordmark" href="#top" aria-label="JOSH! — back to top">JOSH<span>!</span></a>
+        <p lang="ne">अब रोकिँदैन जोश!</p>
+        <span>ENERGY THAT MOVES WITH YOU.</span>
+      </div>
+      <div class="footer-links">
+        <div><span class="footer-label">FOLLOW THE JOSH</span>
+          <a href="https://instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM <ArrowUpRight size={13} /></a>
+          <a href="https://tiktok.com/" target="_blank" rel="noreferrer">TIKTOK <ArrowUpRight size={13} /></a>
+          <a href="https://facebook.com/" target="_blank" rel="noreferrer">FACEBOOK <ArrowUpRight size={13} /></a>
+        </div>
+        <div><span class="footer-label">SAY HELLO</span>
+          <a href="mailto:hello@yourdomain.com">HELLO@YOURDOMAIN.COM <ArrowUpRight size={13} /></a>
+          <span class="placeholder-note">CONTACT PLACEHOLDER — REPLACE BEFORE LAUNCH</span>
+        </div>
+        <div><span class="footer-label">THE FINE PRINT</span>
+          <a href="#product-info">PRODUCT &amp; CAFFEINE INFO <ArrowUpRight size={13} /></a>
+          <a href="#privacy">PRIVACY POLICY — PLACEHOLDER <ArrowUpRight size={13} /></a>
+          <a href="#terms">TERMS &amp; CONDITIONS — PLACEHOLDER <ArrowUpRight size={13} /></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-product-info" id="product-info">
+      <p><strong>PRODUCT &amp; CAFFEINE INFORMATION</strong> The packaging image displays “100 mg caffeine.” The serving basis and complete product details have not been independently verified. Refer to the final product packaging for accurate product information.</p>
+    </div>
+    <div class="footer-legal">
+      <p id="privacy"><strong>PRIVACY POLICY — PLACEHOLDER</strong> Publish an accurate privacy policy before collecting personal information or launching online ordering.</p>
+      <p id="terms"><strong>TERMS &amp; CONDITIONS — PLACEHOLDER</strong> Add approved terms before online ordering or other commercial activity begins.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} JOSH! — ALL RIGHTS RESERVED.</span>
+      <span>PRIVACY &amp; TERMS PAGES: PLACEHOLDERS</span>
+      <a href="#top">BACK TO THE TOP ↑</a>
+    </div>
+  </footer>
+  <script>
+    const revealSections = document.querySelectorAll<HTMLElement>(".reveal");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!reducedMotion && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("has-motion");
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.1 },
+      );
+      revealSections.forEach((section) => revealObserver.observe(section));
+    }
+  </script>
+</BaseLayout>
