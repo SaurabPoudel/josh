@@ -1,6 +1,6 @@
 # JOSH! landing page
 
-Static-first Astro landing page for the JOSH! energy chew brand. The supplied pouch artwork is used as the product image; supporting lifestyle images are optimized local WebP files.
+Static-first Astro landing page for JOSH! instant-dissolving energy powder. The supplied updated pouch artwork is the product image; supporting lifestyle images are optimized local WebP files.
 
 ## Run locally
 
